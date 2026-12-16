@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Foldscope • Sampling lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><h1><span>∿</span> Foldscope</h1><small>02 / SIGNALS</small></header>
+  <section>
+    <div class="stage">
+      <div class="bar"><small>WAVEFORM / 16 SAMPLES</small><small id="time"></small></div>
+      <canvas id="scope" width="1400" height="640" role="img" aria-label="Input and folded sine waves with identical sample points"></canvas>
+      <div class="key"><span>━ Input</span> <em>━ Folded</em> ● Samples</div>
+      <div class="bar"><small>SPECTRUM / 128 SAMPLES</small><small id="bin"></small></div>
+      <canvas id="bins" width="1400" height="330" role="img" aria-label="Single-sided amplitude spectrum"></canvas>
+      <div class="bar"><small>0 Hz</small><small id="nyquist"></small></div>
+    </div>
+    <aside>
+      <small>APPARENT FREQUENCY</small>
+      <h2 id="alias" aria-live="polite"></h2>
+      <p id="explain"></p>
+      <label>Input frequency <output id="hz"></output>
+        <input id="freq" type="range" min="0" max="2000" step="5" value="750"></label>
+      <label>Sample rate <output id="rateLabel"></output>
+        <input id="rate" type="range" min="400" max="4000" step="25" value="1000"></label>
+      <label>Phase <output id="phaseLabel"></output>
+        <input id="phase" type="range" min="0" max="360" step="5" value="25"></label>
+      <div class="presets">
+        <small>TRY AN EXPERIMENT</small>
+        <div class="buttons"><button id="mirror">Mirror tone</button><button id="zero">Vanishing sine</button></div>
+        <button id="leak">Spectral leakage</button>
+        <button id="export">Export 128 samples ↓</button>
+      </div>
+    </aside>
+  </section>
+</main>
+<script src="signal.js"></script>
+<script src="view.js"></script>
+</body>
+</html>
